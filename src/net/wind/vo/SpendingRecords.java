@@ -4,6 +4,8 @@ import net.wind.dao.SpendingRecordsDAO;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 
 
 public class SpendingRecords implements Serializable {
@@ -12,9 +14,28 @@ public class SpendingRecords implements Serializable {
     private Date record_date;
     private PayMethod pay_method;
     private BigDecimal price;
+    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
-
-
+    public SpendingRecords setIdFromString(String id) {
+        try {
+            this.id = Integer.parseInt(id);
+        } catch (NumberFormatException e) {
+            e.printStackTrace();
+        }
+        return this;
+    }
+    public SpendingRecords setRecord_date(String record_date){
+        try {
+            this.record_date =new Date(dateFormat.parse(record_date).getTime());
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return this;
+    }
+    public SpendingRecords setPrice(String price){
+        this.price = new BigDecimal(price);
+        return this;
+    }
     public SpendingRecords setId(Integer id) {
         this.id = id;
         return this;
@@ -54,5 +75,18 @@ public class SpendingRecords implements Serializable {
     }
     public BigDecimal getPrice(){
         return this.price;
+    }
+
+    public String getStringId(){
+        return this.id.toString();
+    }
+    public String getStringDate(){
+        return dateFormat.format(this.record_date);
+    }
+    public String getStringMethod(){
+        return this.pay_method.toString();
+    }
+    public String getStringPrice(){
+        return this.price.toString();
     }
 }

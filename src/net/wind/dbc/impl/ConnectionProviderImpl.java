@@ -37,10 +37,10 @@ public class ConnectionProviderImpl implements ConnectionProvider {
     @Override
     public final boolean fresh() {
         Properties properties;
-        InputStream in;
-        in = ConnectionProviderImpl.class.getResourceAsStream("/database/dev.xml");
+        InputStream in = null;
+        in = ConnectionProviderImpl.class.getResourceAsStream("/resource/database/dev.xml");
         if (in == null) {
-            throw new RuntimeException("配置文件未找到: /database/dev.xml");
+            throw new RuntimeException("配置文件未找到: /resource/database/dev.xml");
         }
         properties = new Properties();
         try {
